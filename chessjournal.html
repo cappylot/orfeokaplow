@@ -3,68 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="images/chess-journal-icon.png">
 <title>Chess Journal</title>
+<meta name="description" content="Chess Journal by Orfeo Kaplow. Log your over-the-board games. Puzzles and a chess clock included.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<style>
-  :root{--ink:#0a0a0b;--paper:#f2f2f0;--muted:#8b8b90;--faint:#56565b;
-    --line:rgba(255,255,255,.08);--accent:#9a92ff;--sans:"Manrope",system-ui,-apple-system,sans-serif}
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:500;
-    letter-spacing:-.01em;line-height:1.55;-webkit-font-smoothing:antialiased}
-  main{max-width:640px;margin:0 auto;
-    padding:calc(20px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom))}
-  a{color:var(--paper);text-decoration:none;-webkit-tap-highlight-color:transparent}
-  .back{display:inline-block;font-size:14px;font-weight:700;padding:4px 0;margin-bottom:12svh}
-  .back:hover{color:var(--accent)}
-  .icon{width:72px;height:72px;border-radius:17px;display:block;margin-bottom:22px}
-  h1{font-size:clamp(38px,10vw,60px);line-height:.95;font-weight:800;letter-spacing:-.05em;margin:0}
-  .blurb{font-size:18px;color:var(--muted);margin:14px 0 0;max-width:34ch;text-wrap:pretty}
-  .plat{font-size:14px;color:var(--faint);margin:10px 0 0}
-  h2{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:56px 0 0}
-  .eff{font-size:14px;color:var(--faint);margin:6px 0 0}
-  p{color:var(--muted);margin:14px 0 0;text-wrap:pretty}
-  ul{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-  li{padding:12px 0;color:var(--muted);font-size:15px;border-bottom:1px solid var(--line)}
-  strong{font-weight:700;color:var(--paper)}
-  p a{border-bottom:1px solid var(--accent)}
-  p a:hover{color:var(--accent)}
-  .foot{margin-top:64px;font-size:13px;color:var(--faint)}
-  .foot a{color:var(--faint)}
-  .foot a:hover{color:var(--paper)}
-  @media (min-width:700px){
-    main{padding-top:32px}
-    .back{margin-bottom:16svh}
-    .icon{width:88px;height:88px;border-radius:20px}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<main>
-  <a class="back" href="index.html#work">← Orfeo Kaplow</a>
-  <img class="icon" src="images/chess-journal-icon.png" alt="" width="72" height="72">
-  <h1>Chess Journal</h1>
-  <p class="blurb">Log your over-the-board games. Puzzles and a chess clock included.</p>
-  <p class="plat">iOS</p>
+<main class="page">
+  <a class="back" href="index.html#projects">← Orfeo Kaplow</a>
+  <div class="app-hero">
+    <div>
+      <img class="icon" src="images/chess-journal-icon.png" alt="" width="76" height="76">
+      <h1>Chess Journal</h1>
+      <p class="blurb">Log your over-the-board games. Puzzles and a chess clock included.</p>
+      <p class="plat">iOS</p>
+    </div>
+    <figure class="shot" style="margin:0"><img src="images/screens/chessjournal.jpg" alt="Chess Journal screenshot" width="600" height="1301"></figure>
+  </div>
 
-  <h2>Privacy Policy</h2>
-  <p class="eff">Effective date: February 21, 2026</p>
-  <p>Chess Journal is designed to store your chess data locally on your device.</p>
-  <ul>
+  <div class="doc">
+    <h2>Privacy Policy</h2>
+    <p class="eff">Effective date: February 21, 2026</p>
+    <p>Chess Journal is designed to store your chess data locally on your device.</p>
+    <ul>
     <li>We do not gather your information.</li>
     <li>We do not sell your personal data.</li>
     <li>We do not require account registration.</li>
     <li>If internet features are added in the future, this policy will be updated.</li>
-  </ul>
+    </ul>
 
-  <h2>Support &amp; Contact</h2>
-  <p>If you have any questions or concerns regarding this privacy policy,
+    <h2>Support &amp; Contact</h2>
+    <p>If you have any questions or concerns regarding this privacy policy,
     please contact me at: <a href="mailto:orfeokaplow.business@gmail.com">orfeokaplow.business@gmail.com</a></p>
-  <div class="foot">© <a href="index.html">Orfeo Kaplow</a></div>
+  </div>
 </main>
+<footer class="site-footer">
+  <div class="wrap" style="max-width:720px">
+    <span>© <a href="index.html">Orfeo Kaplow</a></span>
+    <a href="index.html#projects">All projects</a>
+  </div>
+</footer>
 </body>
 </html>

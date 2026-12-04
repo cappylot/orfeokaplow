@@ -3,472 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0b">
-<title>Orfeo Kaplow</title>
-<meta name="description" content="Orfeo Kaplow — app developer and computer science student at TU Berlin. Chess Journal, Chess Manager, Reps+, Armadillo, Calorie Tracker.">
-<link rel="icon" href="images/repsplus-icon.png">
+<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
+<title>Orfeo Kaplow — Software Developer</title>
+<meta name="description" content="Orfeo Kaplow: computer science student at TU Berlin and app developer. Mobile apps, Unity games and TUChess, a free chess club at TU Berlin.">
+<meta property="og:title" content="Orfeo Kaplow — Software Developer">
+<meta property="og:description" content="Apps, games and other projects by Orfeo Kaplow, computer science student at TU Berlin.">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/chess-manager-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<script>
-  /* land at the top on every visit: the scroll-driven phone reads scrollY, so a
-     browser-restored offset would drop the reader mid-sequence */
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (!location.hash) {
-    const top = () => scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    top();
-    addEventListener('load', top);
-  }
-</script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.184.0/build/three.module.js"
-  },
-  "integrity": {
-    "https://unpkg.com/three@0.184.0/build/three.module.js": "sha384-8FCZ1eVO6it4+pbec2aDtnTrwjWXZLJRC+MAGCIPDgsYnUrl/E0A2YlF8ioMKI/J",
-    "https://unpkg.com/three@0.184.0/build/three.core.js": "sha384-dw2ooPewaEIrAgl6oFDBmmBWCE9oW9LxRGcfwZ0hLvEprzo202wXl7vCYHRlSnOT"
-  }
-}
-</script>
-<style>
-  :root{
-    --ink:#0a0a0b; --paper:#f2f2f0; --muted:#8b8b90; --faint:#56565b;
-    --line:rgba(255,255,255,.08); --accent:#9a92ff;
-    --sans:"Manrope",system-ui,-apple-system,sans-serif;
-    --gut:20px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-snap-type:y mandatory; -webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--ink); color:var(--paper);
-    font-family:var(--sans); font-weight:500; letter-spacing:-.015em; line-height:1.4;
-    -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  a{color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent}
-
-  /* ---------- 3D layer ---------- */
-  #stage{position:fixed; inset:0; z-index:1; pointer-events:none}
-  #stage canvas{display:block; width:100%; height:100%}
-
-  /* annotation pinned to the engraving on the back glass */
-  #callout{position:fixed; inset:0; width:100%; height:100%; z-index:2; pointer-events:none;
-    opacity:0; overflow:visible}
-  #callout path{fill:none; stroke:var(--muted); stroke-width:1; stroke-dasharray:1}
-  #callout circle{fill:var(--paper)}
-  #callout text{font-family:var(--sans); font-size:13px; font-weight:600; fill:var(--paper)}
-
-  /* ---------- header ---------- */
-  header{position:fixed; inset:0 0 auto 0; z-index:5; display:flex; align-items:center;
-    justify-content:space-between; padding:calc(14px + env(safe-area-inset-top)) var(--gut) 14px;
-    font-size:14px; font-weight:700}
-  header nav{display:flex; gap:22px}
-  header nav a{color:var(--muted); font-weight:600}
-  header nav a:hover{color:var(--paper)}
-
-  /* ---------- sections (mobile first: phone up top, copy below) ---------- */
-  main{position:relative; z-index:3}
-  section{min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end;
-    padding:0 var(--gut) calc(8svh + env(safe-area-inset-bottom)); scroll-snap-align:start}
-  .col{opacity:var(--v,1); transform:translateY(calc((1 - var(--v,1)) * 18px)); will-change:opacity,transform}
-
-  h1{font-size:clamp(44px,13vw,128px); line-height:.9; font-weight:800; letter-spacing:-.055em; margin:0}
-  h2{font-size:clamp(32px,9vw,64px); line-height:.95; font-weight:800; letter-spacing:-.05em; margin:0}
-  p{margin:14px 0 0; color:var(--muted); font-size:17px; max-width:34ch; text-wrap:pretty}
-  h1 + p{margin-top:.9em}
-
-  /* experience */
-  .rows{margin:22px 0 0; padding:0; list-style:none; border-top:1px solid var(--line)}
-  .rows li{display:flex; justify-content:space-between; align-items:baseline; gap:16px;
-    padding:14px 0; border-bottom:1px solid var(--line); font-size:17px}
-  .rows li span{color:var(--muted); font-size:15px}
-  .rows a:hover{color:var(--accent)}
-  .stack{font-size:15px; color:var(--faint); margin-top:16px}
-
-  /* apps */
-  .apps{margin:18px 0 0; padding:0; list-style:none}
-  .apps a{display:grid; grid-template-columns:44px 1fr auto; align-items:center; gap:14px;
-    padding:9px 0; border-bottom:1px solid var(--line)}
-  .apps li:first-child a{border-top:1px solid var(--line)}
-  .apps img{width:44px; height:44px; border-radius:10px; display:block}
-  .apps b{display:block; font-size:17px; font-weight:700}
-  .apps small{display:block; font-size:14px; color:var(--muted); font-weight:500}
-  .apps i{font-style:normal; font-size:13px; color:var(--faint); text-align:right}
-  .apps a:hover b{color:var(--accent)}
-  .apps a:active{opacity:.6}
-  @media (max-height:720px){
-    .apps a{padding:6px 0; grid-template-columns:36px 1fr auto}
-    .apps img{width:36px; height:36px; border-radius:8px}
-    .apps small{display:none}
-  }
-
-  /* on screen */
-  #nowplaying{color:var(--accent)}
-  .spin{display:inline-block; margin-top:18px; font-size:15px; font-weight:600; color:var(--muted);
-    border-bottom:1px solid var(--line); padding-bottom:2px}
-  .spin:hover{color:var(--paper)}
-
-  /* contact */
-  #contact .col{text-align:center}
-  .mail{display:inline-block; margin-top:16px; font-size:clamp(17px,4.6vw,24px); font-weight:700;
-    border-bottom:2px solid var(--accent); padding-bottom:3px}
-  .mail:hover{color:var(--accent)}
-  .fine{margin:6svh auto 0; font-size:13px; color:var(--faint); max-width:none}
-
-  /* ---------- larger screens: copy beside the phone ---------- */
-  @media (min-width:900px) and (min-aspect-ratio:21/20){
-    :root{--gut:clamp(28px,5vw,84px)}
-    html{scroll-snap-type:none}
-    header{padding-top:26px; padding-bottom:26px; font-size:15px}
-    section{display:grid; grid-template-columns:repeat(12,1fr); gap:0 clamp(16px,2vw,32px);
-      align-items:center; padding-top:12svh; padding-bottom:12svh}
-    .col{grid-column:2/7; max-width:520px}
-    .col.right{grid-column:7/12; justify-self:end}
-    p{font-size:19px}
-    .apps{margin-top:36px}
-    .apps a{grid-template-columns:52px 1fr auto; gap:18px; padding:12px 0}
-    .apps img{width:52px; height:52px; border-radius:12px}
-    .apps b{font-size:19px}
-    #contact{align-items:end}
-    #contact .col{grid-column:3/11; max-width:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .col{transform:none}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<div id="stage"></div>
-
-<svg id="callout" aria-hidden="true">
-  <path pathLength="1"></path>
-  <circle r="2.5"></circle>
-  <text>That&#39;s me</text>
-</svg>
-
-<header>
-  <a href="#hero">Orfeo Kaplow</a>
-  <nav>
-    <a href="#work">Apps</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Orfeo Kaplow</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a class="opt" href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
 </header>
 
 <main>
-  <section id="hero">
-    <div class="col">
-      <h1>Orfeo<br>Kaplow</h1>
-      <p>App developer. Computer science at TU Berlin.</p>
+  <!-- ======================= intro ======================= -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Software developer · Berlin</p>
+      <h1>Orfeo Kaplow</h1>
+      <p class="lead">I study computer science at TU Berlin and work as a student developer at IDENCOM,
+        building cross-platform apps and websites. On my own I publish mobile apps, make games in Unity,
+        and run a free chess club on campus.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:orfeokaplow.business@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          Get in touch</a>
+        <a class="btn" href="https://github.com/cappylot" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub</a>
+        <a class="btn" href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.8" r=".9" fill="currentColor" stroke="none"/></svg>
+          Games on itch.io</a>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Currently</dt><dd>Working student, App &amp; Web Development at IDENCOM</dd></div>
+        <div><dt>Studying</dt><dd>Computer Science, TU Berlin</dd></div>
+        <div><dt>Languages</dt><dd>German &amp; English, both native</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section id="about">
-    <div class="col right">
-      <h2>Games first,<br>then everything.</h2>
-      <p>Started with game dev, taught myself the web, and now I build for iOS and Android.</p>
+  <!-- ======================= projects ======================= -->
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>Things I have built and shipped outside of work: a club and its website, apps on the App Store
+          and Google Play, and games made at game jams.</p>
+      </div>
+
+      <h3 class="sub">Community</h3>
+      <a class="card feature" href="https://tuchess.de" target="_blank" rel="noopener">
+        <div class="media"><img src="images/projects/tuchess.jpg" alt="Chess players at a TUChess meet-up in the TU Berlin cafeteria" loading="lazy" width="1024" height="768"></div>
+        <div class="body">
+          <h3><img src="images/projects/tuchess-logo.png" alt="" width="36" height="36">TUChess</h3>
+          <p>I founded and run TUChess, a free and open chess club at TU Berlin for students, staff and
+            anyone else who wants to play. I organise the meet-ups and tournaments and built the club's website.</p>
+          <ul class="points">
+            <li>Event listings, member sign-up and a club leaderboard</li>
+            <li>Accounts and data on Supabase, hosted on Vercel</li>
+          </ul>
+          <ul class="tags"><li>Founder &amp; organiser</li><li>HTML / CSS / JS</li><li>Supabase</li></ul>
+          <span class="more">tuchess.de</span>
+        </div>
+      </a>
+
+      <h3 class="sub">Apps</h3>
+      <div class="grid">
+        <a class="card app" href="chessmanager.html">
+          <div class="app-top"><img src="images/chess-manager-icon.png" alt="" width="52" height="52">
+            <div><h3>Chess Manager</h3><span class="plat">iOS · iPadOS · macOS</span></div></div>
+          <p>Run chess tournaments from pairing to final standings, and keep statistics for every player.</p>
+          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>Multiplatform</li></ul>
+          <span class="more">Details</span>
+        </a>
+        <a class="card app" href="calorietracker.html">
+          <div class="app-top"><img src="images/calorie-tracker-icon.png" alt="" width="52" height="52">
+            <div><h3>Calorie Tracker</h3><span class="plat">iOS · Android</span></div></div>
+          <p>Offline-first log for meals, weight, water and workouts, with barcode lookup and an
+            optional buddy feature for shared goals.</p>
+          <ul class="tags"><li>Cross-platform</li><li>Open Food Facts API</li><li>Push notifications</li></ul>
+          <span class="more">Details</span>
+        </a>
+        <a class="card app" href="chessjournal.html">
+          <div class="app-top"><img src="images/chess-journal-icon.png" alt="" width="52" height="52">
+            <div><h3>Chess Journal</h3><span class="plat">iOS</span></div></div>
+          <p>Log your over-the-board games, solve puzzles and use the built-in chess clock.</p>
+          <ul class="tags"><li>Swift</li><li>SwiftUI</li></ul>
+          <span class="more">Details</span>
+        </a>
+        <a class="card app" href="repsplus.html">
+          <div class="app-top"><img src="images/repsplus-icon.png" alt="" width="52" height="52">
+            <div><h3>Reps+</h3><span class="plat">iOS</span></div></div>
+          <p>Track workouts, plan routines and see which muscles you trained on a heat map.</p>
+          <ul class="tags"><li>Swift</li><li>SwiftUI</li></ul>
+          <span class="more">Details</span>
+        </a>
+        <a class="card app" href="armadillo.html">
+          <div class="app-top"><img src="images/doom-icon.png" alt="" width="52" height="52">
+            <div><h3>Armadillo</h3><span class="plat">iOS</span></div></div>
+          <p>Block distracting apps and websites. Free, private, and everything stays on your device.</p>
+          <ul class="tags"><li>Swift</li><li>SwiftUI</li></ul>
+          <span class="more">Details</span>
+        </a>
+      </div>
+
+      <h3 class="sub">Games</h3>
+      <div class="grid">
+        <a class="card game" href="https://orfeo-kaplow.itch.io/devils-children-have-the-devils-luck" target="_blank" rel="noopener">
+          <div class="cover"><img src="https://img.itch.zone/aW1nLzMyMTQwMjM5LnBuZw==/315x250%23c/fMr655.png" alt="Cover of Devil's Children Have the Devil's Luck" loading="lazy" width="315" height="250"></div>
+          <div class="body">
+            <h3>Devil's Children Have the Devil's Luck</h3>
+            <span class="meta">Unity Game Jam 2026 · Browser, macOS</span>
+            <p>A 3D casino simulation: as the manager, work out which guests are on a lucky streak and
+              throw them out before they cost you money.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Team project</li></ul>
+            <span class="more">Play on itch.io</span>
+          </div>
+        </a>
+        <a class="card game" href="https://orfeo-kaplow.itch.io/galactic-salvage-loop" target="_blank" rel="noopener">
+          <div class="cover"><img src="https://img.itch.zone/aW1nLzIyNTM2NTc3LnBuZw==/315x250%23c/ui6DdB.png" alt="Cover of Galactic Salvage Loop" loading="lazy" width="315" height="250"></div>
+          <div class="body">
+            <h3>Galactic Salvage Loop</h3>
+            <span class="meta">GMTK Game Jam 2025 · Windows</span>
+            <p>An endless crafting game in a space junkyard: break junk into materials, craft two tiers
+              of items and fill delivery orders for a high score.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Game jam</li></ul>
+            <span class="more">Play on itch.io</span>
+          </div>
+        </a>
+        <a class="card game" href="https://orfeo-kaplow.itch.io/whormhole" target="_blank" rel="noopener">
+          <div class="cover"><img src="https://img.itch.zone/aW1nLzExNjU0MzExLnBuZw==/315x250%23c/qZuaqY.png" alt="Cover of Whormhole" loading="lazy" width="315" height="250"></div>
+          <div class="body">
+            <h3>Whormhole</h3>
+            <span class="meta">Platformer · Browser, Windows, macOS, Linux</span>
+            <p>A 2D platformer where you drag planets into the level to build your own path through space.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+            <span class="more">Play on itch.io</span>
+          </div>
+        </a>
+      </div>
+      <p class="note">My games are published under the name Null Reference Exception on
+        <a href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">itch.io</a>.</p>
     </div>
   </section>
 
-  <section id="skills">
-    <div class="col">
-      <h2>Work</h2>
-      <ul class="rows">
-        <li><a href="https://www.idencom.com/" target="_blank" rel="noopener">Idencom</a><span>App Developer</span></li>
-        <li><a href="https://www.gameduell.com/gd/" target="_blank" rel="noopener">GameDuell</a><span>Game Dev Intern</span></li>
-      </ul>
-      <p class="stack">Swift · Flutter · C# / Unity · Web</p>
+  <!-- ======================= experience ======================= -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head"><h2>Experience</h2></div>
+      <ol class="timeline">
+        <li>
+          <time>Nov 2024 – today</time>
+          <div>
+            <h3>Working Student, App &amp; Web Development</h3>
+            <p class="org">IDENCOM Germany, Berlin</p>
+            <ul>
+              <li>Develop, maintain and publish cross-platform apps for managing door access control systems</li>
+              <li>Redesigned and rebuilt the company website</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <time>Dec 2024 – Jul 2025</time>
+          <div>
+            <h3>Working Student, E-Learning</h3>
+            <p class="org">tts, Berlin</p>
+            <ul>
+              <li>Created and improved e-learning courses for Microsoft 365 applications</li>
+              <li>Worked in a team with weekly meetings</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <time>Sep 2023 – Nov 2024</time>
+          <div>
+            <h3>Working Student</h3>
+            <p class="org">Grant Thornton, Berlin</p>
+            <ul>
+              <li>Spreadsheet work in Excel and data management in DATEV</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <time>Jun 2020</time>
+          <div>
+            <h3>Internship, Game Development</h3>
+            <p class="org">GameDuell, Berlin</p>
+            <ul>
+              <li>Planned and programmed a small video game in two weeks with Unity and C#</li>
+              <li>Insight into team leadership and meetings</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="sub" style="margin-top:56px">Education</h3>
+      <ol class="timeline">
+        <li>
+          <time>2023 – today</time>
+          <div><h3>Computer Science</h3><p class="org">Technische Universität Berlin</p></div>
+        </li>
+        <li>
+          <time>2017 – 2023</time>
+          <div><h3>Abitur</h3><p class="org">Sophie-Charlotte-Gymnasium, Berlin</p></div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section id="work">
-    <div class="col">
-      <h2>Apps</h2>
-      <ul class="apps">
-        <li><a href="chessjournal.html">
-          <img src="images/chess-journal-icon.png" alt="" width="44" height="44">
-          <span><b>Chess Journal</b><small>Log your games</small></span><i>iOS</i></a></li>
-        <li><a href="chessmanager.html">
-          <img src="images/chess-manager-icon.png" alt="" width="44" height="44">
-          <span><b>Chess Manager</b><small>Run tournaments</small></span><i>iOS · Mac</i></a></li>
-        <li><a href="repsplus.html">
-          <img src="images/repsplus-icon.png" alt="" width="44" height="44">
-          <span><b>Reps+</b><small>Track workouts</small></span><i>iOS</i></a></li>
-        <li><a href="armadillo.html">
-          <img src="images/doom-icon.png" alt="" width="44" height="44">
-          <span><b>Armadillo</b><small>Block distractions</small></span><i>iOS</i></a></li>
-        <li><a href="calorietracker.html">
-          <img src="images/calorie-tracker-icon.png" alt="" width="44" height="44">
-          <span><b>Calorie Tracker</b><small>Count what you eat</small></span><i>iOS · Android</i></a></li>
-      </ul>
+  <!-- ======================= skills ======================= -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head"><h2>Skills</h2></div>
+      <dl class="skills">
+        <div><dt>Programming languages</dt><dd>Swift, Dart, C#, Python, Java, C</dd></div>
+        <div><dt>Frameworks &amp; platforms</dt><dd>SwiftUI, Flutter, Unity, HTML &amp; CSS, Supabase</dd></div>
+        <div><dt>Tools</dt><dd>Git, Xcode, VS Code, Claude Code, Codex, LaTeX</dd></div>
+        <div><dt>Office &amp; design</dt><dd>Excel, PowerPoint, Word, DATEV, Photoshop</dd></div>
+        <div><dt>Languages</dt><dd>German (native), English (native)</dd></div>
+        <div><dt>Strengths</dt><dd>Teamwork, communication, self-organisation</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section id="device">
-    <div class="col">
-      <h2>On screen:<br><span id="nowplaying">Reps+</span></h2>
-      <a class="spin" href="iphone-17-pro.html">Spin it yourself</a>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="col">
-      <h2 id="tail">Say hi.</h2>
-      <a class="mail" href="mailto:orfeokaplow.business@gmail.com">orfeokaplow.business@gmail.com</a>
-      <p class="fine">© <span id="year"></span> Orfeo Kaplow</p>
+  <!-- ======================= contact ======================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="lead">I'm happy to hear about student jobs, internships and interesting projects.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:orfeokaplow.business@gmail.com">orfeokaplow.business@gmail.com</a>
+        <a class="btn" href="https://github.com/cappylot" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">itch.io</a>
+      </div>
     </div>
   </section>
 </main>
 
-<script type="module">
-import * as THREE from 'three';
-import { buildPhone, loadScreenTexture, loadImage, DIM } from './iphone-model.js';
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Orfeo Kaplow</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-const host = document.getElementById('stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
-host.appendChild(renderer.domElement);
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 10);
-camera.position.set(0, 0, 0.55);
-
-scene.add(new THREE.HemisphereLight(0xc4ccd9, 0x0a0b0e, 0.75));
-const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(0.35, 0.55, 0.6); scene.add(key);
-const fill = new THREE.DirectionalLight(0x9fb0c8, 0.75); fill.position.set(-0.6, 0.1, 0.35); scene.add(fill);
-const rim = new THREE.DirectionalLight(0x8078ff, 1.2); rim.position.set(-0.3, -0.2, -0.7); scene.add(rim);
-const rim2 = new THREE.DirectionalLight(0xdfe6f2, 0.9); rim2.position.set(0.6, -0.35, -0.5); scene.add(rim2);
-
-const pivot = new THREE.Group();
-const holder = new THREE.Group();
-holder.add(pivot);
-scene.add(holder);
-
-const SCREENS = [
-  { app: 'Reps+',         url: './assets/screen.png' },
-  { app: 'Chess Journal', url: './assets/screen-chessjournal.png' },
-  { app: 'Chess Manager', url: './assets/screen-chessmanager.png' },
-  { app: 'Armadillo',     url: './assets/screen-armadillo.png' }
-];
-const [textures, portrait] = await Promise.all([
-  Promise.all(SCREENS.map(s => loadScreenTexture(s.url))),
-  loadImage('./assets/Subject.png').catch(() => null)   // etched into the back glass
-]);
-const phone = buildPhone(textures[0], portrait);
-pivot.add(phone);
-
-/* an empty child riding on the etched head, so the callout below can find it
-   on screen through every turn and rescale the phone makes */
-const headAnchor = new THREE.Object3D();
-headAnchor.position.set(-0.0124, 0.0069, -DIM.D / 2 - 0.0002);
-phone.add(headAnchor);
-
-const display = phone.getObjectByName('display');
-const displayMat = display.material;
-const nowplaying = document.getElementById('nowplaying');
-let shown = 0;
-function showScreen(i) {
-  if (i === shown) return;
-  shown = i;
-  displayMat.map = textures[i];
-  displayMat.emissiveMap = textures[i];
-  displayMat.needsUpdate = true;
-  nowplaying.textContent = SCREENS[i].app;
-}
-
-/* scroll keyframes: one per section.
-   fx / fy are fractions of the visible frustum (−1…1 = edge to edge) and
-   fh is the share of the viewport height the phone should fill, so the
-   framing holds at any window size or aspect ratio. `n` holds the same
-   three values for phones and portrait windows, where the handset sits
-   above the copy instead of beside it. */
-const D = Math.PI / 180;
-/* ry sweeps four full turns: the display faces the reader at 0°, 360°, 720°
-   and 1080°, and turns fully away (screen culled) at 180°, 540° and 900°,
-   which is exactly where the texture is swapped. */
-const KEYS = [
-  { p: 0.00, fx:  0.56, fy:  0.00, ry:    0 * D, rx:  4 * D, rz: -3 * D, fh: 0.72, n: [ 0.00, 0.28, 0.54] },
-  { p: 0.20, fx: -0.56, fy:  0.03, ry:  180 * D, rx:  7 * D, rz:  4 * D, fh: 0.66, n: [ 0.00, 0.28, 0.52] },
-  { p: 0.40, fx:  0.58, fy: -0.02, ry:  360 * D, rx: -4 * D, rz: -5 * D, fh: 0.64, n: [ 0.00, 0.28, 0.52] },
-  { p: 0.60, fx:  0.62, fy: -0.02, ry:  540 * D, rx:  2 * D, rz:  6 * D, fh: 0.60, n: [ 0.00, 0.56, 0.30] },
-  { p: 0.80, fx:  0.56, fy:  0.00, ry:  720 * D, rx:  0 * D, rz:  0 * D, fh: 0.86, n: [ 0.00, 0.26, 0.58] },
-  { p: 0.90, fx:  0.30, fy:  0.16, ry:  900 * D, rx: -5 * D, rz: -4 * D, fh: 0.74, n: [ 0.00, 0.36, 0.46] },
-  { p: 1.00, fx:  0.00, fy:  0.46, ry: 1080 * D, rx:  0 * D, rz:  0 * D, fh: 0.38, n: [ 0.00, 0.40, 0.52] }
-];
-const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-const lerp = (a, b, t) => a + (b - a) * t;
-
-function sample(p) {
-  let i = 0;
-  while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
-  const a = KEYS[i], b = KEYS[i + 1];
-  const t = ease(Math.min(1, Math.max(0, (p - a.p) / (b.p - a.p))));
-  return {
-    fx: lerp(a.fx, b.fx, t), fy: lerp(a.fy, b.fy, t),
-    ry: lerp(a.ry, b.ry, t), rx: lerp(a.rx, b.rx, t), rz: lerp(a.rz, b.rz, t),
-    fh: lerp(a.fh, b.fh, t),
-    n: a.n.map((v, k) => lerp(v, b.n[k], t))
-  };
-}
-
-/* --- viewport-aware framing --------------------------------------------- */
-const PH = 0.1500, PW = 0.0719;          // phone height / width in metres
-let narrow = false, view = { w: 1, h: 1 };
-const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-
-function resize() {
-  renderer.setSize(innerWidth, innerHeight, false);
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  // visible extent of the z = 0 plane, in metres
-  view.h = 2 * Math.tan((camera.fov * Math.PI / 180) / 2) * camera.position.z;
-  view.w = view.h * camera.aspect;
-  // one phone beside a text column only works with room for both
-  // (keep in step with the min-width / min-aspect-ratio media query)
-  narrow = innerWidth < 900 || camera.aspect < 1.05;
-}
-
-/* The closing frame is anchored to the contact copy instead of to a fixed
-   fraction: that copy sits at a viewport-height-dependent offset, so a constant
-   fy opens a gulf above it on tall windows and collides with it on short ones. */
-const tail = document.getElementById('tail');
-const TAIL_GAP = 0.045;    // breathing room above the copy
-
-/* place the phone from a keyframe: size it against the viewport, then keep it
-   inside the frustum whatever the aspect ratio */
-function frame(t, p) {
-  let fh = narrow ? t.n[2] : t.fh;
-  const fx = narrow ? t.n[0] : t.fx;
-  let fy = narrow ? t.n[1] : t.fy;
-
-  // over the last stretch, drop the phone into the band above the contact copy
-  const w = tail && p > 0.9 ? ease(Math.min(1, (p - 0.9) / 0.1)) : 0;
-  if (w > 0) {
-    const top = (narrow ? 64 : 84) / innerHeight;   // clear the fixed header
-    const foot = tail.getBoundingClientRect().top / innerHeight - TAIL_GAP;
-    const band = foot - top;
-    if (band > 0.12) {
-      const fit = Math.min(fh, band);
-      fh = lerp(fh, fit, w);
-      // sit on the floor of the band, so the gap above the copy stays constant
-      fy = lerp(fy, (0.5 - (foot - fit / 2)) * 2, w);
-    }
-  }
-
-  // fit by height, but never let it grow wider than a share of the viewport
-  const maxW = (narrow ? 0.66 : 0.40) * view.w;
-  const s = Math.min(fh * view.h / PH, maxW / PW);
-
-  const halfW = (PW * s) / 2, halfH = (PH * s) / 2;
-
-  // allow a small bleed off the side edges, keep it fully on screen vertically
-  const xLim = Math.max(0, view.w / 2 - halfW * 0.55);
-  const yLim = Math.max(0, view.h / 2 - halfH * 0.98);
-  return {
-    x: clamp(fx * view.w / 2, -xLim, xLim),
-    y: clamp(fy * view.h / 2, -yLim, yLim),
-    s, rx: t.rx, ry: t.ry, rz: t.rz
-  };
-}
-
-const cur = { x: 0, y: 0, rx: 0, ry: 0, rz: 0, s: 1 };
-let progress = 0, initialised = false;
-addEventListener('resize', resize);
-resize();
-
-const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-/* --- "that's me" callout -------------------------------------------------
-   The phone reaches its far-left extreme at p = 0.20, back turned to the
-   reader with the engraving facing out. The leader draws itself on as that
-   swing completes and erases as the phone leaves, so it belongs to the motion
-   rather than sitting there as a label. */
-const CALL = { at: 0.20, in: 0.06, out: 0.08, leg: 0.055, gap: 12 };
-const callout = document.getElementById('callout');
-const callLine = callout.querySelector('path');
-const callDot = callout.querySelector('circle');
-const callText = callout.querySelector('text');
-const ndc = new THREE.Vector3();
-let labelW = 64;
-document.fonts.ready.then(() => { labelW = callText.getComputedTextLength() || labelW; });
-
-function drawCallout() {
-  // a bump centred on the extreme: in on approach, out on departure
-  const d = progress - CALL.at;
-  const raw = d <= 0 ? 1 + d / CALL.in : 1 - d / CALL.out;
-  const reveal = ease(Math.min(1, Math.max(0, raw)));
-  if (reveal <= 0.001) { callout.style.opacity = '0'; return; }
-
-  headAnchor.getWorldPosition(ndc).project(camera);
-  if (ndc.z > 1) { callout.style.opacity = '0'; return; }   // behind the camera
-  const ax = (ndc.x * 0.5 + 0.5) * innerWidth;
-  const ay = (-ndc.y * 0.5 + 0.5) * innerHeight;
-
-  const leg = Math.max(34, Math.min(80, innerWidth * CALL.leg));
-  const tail = labelW + CALL.gap;
-  // lead away from the nearer edge, and turn down if there is no room above
-  let dir = ax < innerWidth / 2 ? 1 : -1;
-  if (ax + dir * (leg + tail + 24) > innerWidth || ax + dir * (leg + tail + 24) < 0) dir = -dir;
-  const up = ay > innerHeight * 0.32 ? -1 : 1;
-
-  const ex = ax + dir * leg, ey = ay + up * leg;
-  callLine.setAttribute('d', `M${ax} ${ay} L${ex} ${ey} L${ex + dir * tail} ${ey}`);
-  callLine.style.strokeDashoffset = String(1 - reveal);
-  callDot.setAttribute('cx', ax); callDot.setAttribute('cy', ay);
-  callText.setAttribute('x', ex + dir * (CALL.gap / 2));
-  callText.setAttribute('y', ey - 8);
-  callText.setAttribute('text-anchor', dir > 0 ? 'start' : 'end');
-  // the label only arrives once the line has reached it
-  callText.style.opacity = String(Math.max(0, (reveal - 0.55) / 0.45));
-  callout.style.opacity = String(Math.min(1, reveal * 2.2));
-}
-
-/* copy fades with its distance from the top of the viewport, so on phones the
-   outgoing section is gone before it slides under the handset */
-const sections = [...document.querySelectorAll('section')];
-function fadeCopy() {
-  for (const s of sections) {
-    const r = s.getBoundingClientRect().top / innerHeight;
-    s.style.setProperty('--v', clamp(1 - Math.abs(r) * 1.8, 0, 1).toFixed(3));
-  }
-}
-
-function tick() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  progress = max > 0 ? scrollY / max : 0;
-
-  const t = frame(sample(progress), progress);
-  const k = initialised ? (reduce ? 1 : 0.1) : 1;
-  cur.x = lerp(cur.x, t.x, k);
-  cur.y = lerp(cur.y, t.y, k);
-  cur.rx = lerp(cur.rx, t.rx, k);
-  cur.ry = lerp(cur.ry, t.ry, k);
-  cur.rz = lerp(cur.rz, t.rz, k);
-  cur.s = lerp(cur.s, t.s, k);
-  initialised = true;
-
-  const drift = reduce ? 0 : Math.sin(performance.now() / 3400) * 0.012;
-  holder.position.set(cur.x, cur.y, 0);
-  holder.scale.setScalar(cur.s);
-  pivot.rotation.set(cur.rx + drift * 0.5, cur.ry + drift, cur.rz);
-
-  /* which turn are we on, and is the glass facing us? */
-  const deg = cur.ry * 180 / Math.PI;
-  const facing = Math.cos(cur.ry);
-  showScreen(Math.min(SCREENS.length - 1, Math.max(0, Math.round(deg / 360))));
-  display.visible = facing > 0.04;   // fully dark through every hand-off
-
-  fadeCopy();
-  drawCallout();
-
-  renderer.render(scene, camera);
-  requestAnimationFrame(tick);
-}
-tick();
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 </script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
