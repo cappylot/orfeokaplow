@@ -23,8 +23,6 @@
     <a class="brand" href="#top">Orfeo Kaplow</a>
     <nav class="site-nav" aria-label="Sections">
       <a href="#projects">Projects</a>
-      <a href="#experience">Experience</a>
-      <a class="opt" href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -74,31 +72,32 @@
         <div class="body">
           <h3><img src="images/projects/tuchess-logo.png" alt="" width="36" height="36">TUChess</h3>
           <p>I founded and run TUChess, a free and open chess club at TU Berlin for students, staff and
-            anyone else who wants to play. I organise the meet-ups and tournaments and built the club's website.</p>
+            anyone else who wants to play. I organise the meet-ups and tournaments and built the club's website and app.</p>
           <ul class="points">
-            <li>Event listings, member sign-up and a club leaderboard</li>
-            <li>Accounts and data on Supabase, hosted on Vercel</li>
+            <li>Website with event listings, member sign-up and a club leaderboard</li>
+            <li>Companion app for iOS and Android, with tickets and live tournaments</li>
+            <li>One Supabase back end shared by the website and the app</li>
           </ul>
-          <ul class="tags"><li>Founder &amp; organiser</li><li>HTML / CSS / JS</li><li>Supabase</li></ul>
+          <ul class="tags"><li>Founder &amp; organiser</li><li>Web</li><li>Flutter</li><li>Supabase</li></ul>
           <span class="more">tuchess.de</span>
         </div>
       </a>
 
       <h3 class="sub">Apps</h3>
       <div class="grid">
+        <a class="card app" href="https://tuchess.de" target="_blank" rel="noopener">
+          <div class="app-top"><img src="images/tuchess-icon.png" alt="" width="52" height="52">
+            <div><h3>TUChess</h3><span class="plat">iOS · Android</span></div></div>
+          <p>The club's companion app: sign up for events, carry your ticket in Apple or Google Wallet,
+            and follow live pairings and results during a tournament, with a built-in chess clock.</p>
+          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li></ul>
+          <span class="more">tuchess.de</span>
+        </a>
         <a class="card app" href="chessmanager.html">
           <div class="app-top"><img src="images/chess-manager-icon.png" alt="" width="52" height="52">
             <div><h3>Chess Manager</h3><span class="plat">iOS · iPadOS · macOS</span></div></div>
           <p>Run chess tournaments from pairing to final standings, and keep statistics for every player.</p>
           <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>Multiplatform</li></ul>
-          <span class="more">Details</span>
-        </a>
-        <a class="card app" href="calorietracker.html">
-          <div class="app-top"><img src="images/calorie-tracker-icon.png" alt="" width="52" height="52">
-            <div><h3>Calorie Tracker</h3><span class="plat">iOS · Android</span></div></div>
-          <p>Offline-first log for meals, weight, water and workouts, with barcode lookup and an
-            optional buddy feature for shared goals.</p>
-          <ul class="tags"><li>Cross-platform</li><li>Open Food Facts API</li><li>Push notifications</li></ul>
           <span class="more">Details</span>
         </a>
         <a class="card app" href="chessjournal.html">
@@ -161,85 +160,6 @@
       </div>
       <p class="note">My games are published under the name Null Reference Exception on
         <a href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">itch.io</a>.</p>
-    </div>
-  </section>
-
-  <!-- ======================= experience ======================= -->
-  <section class="section" id="experience">
-    <div class="wrap">
-      <div class="section-head"><h2>Experience</h2></div>
-      <ol class="timeline">
-        <li>
-          <time>Nov 2024 – today</time>
-          <div>
-            <h3>Working Student, App &amp; Web Development</h3>
-            <p class="org">IDENCOM Germany, Berlin</p>
-            <ul>
-              <li>Develop, maintain and publish cross-platform apps for managing door access control systems</li>
-              <li>Redesigned and rebuilt the company website</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <time>Dec 2024 – Jul 2025</time>
-          <div>
-            <h3>Working Student, E-Learning</h3>
-            <p class="org">tts, Berlin</p>
-            <ul>
-              <li>Created and improved e-learning courses for Microsoft 365 applications</li>
-              <li>Worked in a team with weekly meetings</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <time>Sep 2023 – Nov 2024</time>
-          <div>
-            <h3>Working Student</h3>
-            <p class="org">Grant Thornton, Berlin</p>
-            <ul>
-              <li>Spreadsheet work in Excel and data management in DATEV</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <time>Jun 2020</time>
-          <div>
-            <h3>Internship, Game Development</h3>
-            <p class="org">GameDuell, Berlin</p>
-            <ul>
-              <li>Planned and programmed a small video game in two weeks with Unity and C#</li>
-              <li>Insight into team leadership and meetings</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-
-      <h3 class="sub" style="margin-top:56px">Education</h3>
-      <ol class="timeline">
-        <li>
-          <time>2023 – today</time>
-          <div><h3>Computer Science</h3><p class="org">Technische Universität Berlin</p></div>
-        </li>
-        <li>
-          <time>2017 – 2023</time>
-          <div><h3>Abitur</h3><p class="org">Sophie-Charlotte-Gymnasium, Berlin</p></div>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- ======================= skills ======================= -->
-  <section class="section" id="skills">
-    <div class="wrap">
-      <div class="section-head"><h2>Skills</h2></div>
-      <dl class="skills">
-        <div><dt>Programming languages</dt><dd>Swift, Dart, C#, Python, Java, C</dd></div>
-        <div><dt>Frameworks &amp; platforms</dt><dd>SwiftUI, Flutter, Unity, HTML &amp; CSS, Supabase</dd></div>
-        <div><dt>Tools</dt><dd>Git, Xcode, VS Code, Claude Code, Codex, LaTeX</dd></div>
-        <div><dt>Office &amp; design</dt><dd>Excel, PowerPoint, Word, DATEV, Photoshop</dd></div>
-        <div><dt>Languages</dt><dd>German (native), English (native)</dd></div>
-        <div><dt>Strengths</dt><dd>Teamwork, communication, self-organisation</dd></div>
-      </dl>
     </div>
   </section>
 

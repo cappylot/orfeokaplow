@@ -57,10 +57,6 @@ h1,h2,h3{margin:0; font-weight:500; color:var(--ink)}
 .brand{font-weight:600; font-size:15px; letter-spacing:-.01em}
 .site-nav{display:flex; gap:24px; font-size:14px; color:var(--muted)}
 .site-nav a:hover{color:var(--ink)}
-@media (max-width:560px){
-  .site-nav{gap:16px}
-  .site-nav .opt{display:none}
-}
 
 /* ---------- type helpers ---------- */
 .eyebrow{font-size:13px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--faint)}
@@ -150,26 +146,6 @@ a.game:hover .cover img{transform:scale(1.03)}
 .note{margin-top:20px; font-size:14px; color:var(--faint)}
 .note a{color:var(--accent)}
 .note a:hover{text-decoration:underline}
-
-/* ---------- timeline (experience / education) ---------- */
-.timeline{list-style:none; margin:0; padding:0}
-.timeline > li{display:grid; grid-template-columns:170px 1fr; gap:8px 32px; padding:24px 0; border-top:1px solid var(--line)}
-.timeline > li:last-child{border-bottom:1px solid var(--line)}
-.timeline time{font-size:14px; color:var(--faint); font-variant-numeric:tabular-nums; padding-top:2px}
-.timeline h3{font-size:17px; font-weight:600; letter-spacing:-.01em}
-.timeline .org{color:var(--muted); font-size:15px}
-.timeline ul{margin:10px 0 0; padding:0 0 0 18px; color:var(--muted); font-size:15px}
-.timeline ul li{margin:3px 0}
-@media (max-width:640px){
-  .timeline > li{grid-template-columns:1fr; gap:4px}
-}
-
-/* ---------- skills ---------- */
-.skills{display:grid; grid-template-columns:repeat(2,1fr); gap:0 40px; margin:0}
-.skills div{padding:16px 0; border-top:1px solid var(--line)}
-.skills dt{font-size:13px; color:var(--faint); margin-bottom:4px}
-.skills dd{margin:0; font-size:15px}
-@media (max-width:640px){.skills{grid-template-columns:1fr}}
 
 /* ---------- contact ---------- */
 .contact{padding:72px 0 88px; border-top:1px solid var(--line)}
