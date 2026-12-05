@@ -3,49 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="images/chess-manager-icon.png">
-<title>Chess Manager</title>
-<meta name="description" content="Chess Manager by Orfeo Kaplow. Run chess tournaments and keep player stats.">
+<title>Chess Manager · Orfeo Kaplow</title>
+<meta name="description" content="Chess Manager by Orfeo Kaplow: run Swiss, round-robin and knockout chess tournaments on iPhone, iPad and Mac.">
+<meta name="theme-color" content="#f2f1ec">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=5">
+<script src="js/site.js?v=5" defer></script>
 </head>
 <body>
-<main class="page">
-  <a class="back" href="index.html#projects">← Orfeo Kaplow</a>
-  <div class="app-hero">
-    <div>
-      <img class="icon" src="images/chess-manager-icon.png" alt="" width="76" height="76">
-      <h1>Chess Manager</h1>
-      <p class="blurb">Run chess tournaments and keep player stats.</p>
-      <p class="plat">iOS · iPadOS · macOS</p>
-    </div>
-    <figure class="shot" style="margin:0"><img src="images/screens/chessmanager.jpg" alt="Chess Manager screenshot" width="600" height="1301"></figure>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Orfeo Kaplow, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="currentColor"/><circle cx="10.5" cy="16" r="5" fill="none" stroke="var(--bg)" stroke-width="2.6"/><path d="M19 9.5v13M19.6 16.4 25.6 9.5M21.6 14.2l4.3 8.3" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="butt"/><rect x="26" y="26" width="3" height="3" fill="var(--accent)"/></svg><span><b>Orfeo Kaplow</b> <span class="path">/ portfolio</span></span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html#work"><span>01</span>Work</a>
+      <a href="index.html#cv"><span>02</span>CV</a>
+      <a href="index.html#contact"><span>03</span>Contact</a>
+    </nav>
+    <span class="clock" data-clock aria-hidden="true"></span>
+    <button class="theme" type="button" data-theme-toggle aria-label="Toggle colour theme"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg></button>
   </div>
+</header>
 
-  <div class="doc">
-    <h2>Privacy Policy</h2>
-    <p class="eff">Effective date: February 21, 2026</p>
-    <p>Chess Manager is designed to store your chess data locally on your device.</p>
-    <ul>
-    <li>We do not gather your information.</li>
-    <li>We do not sell your personal data.</li>
-    <li>We do not require account registration.</li>
-    <li>If internet features are added in the future, this policy will be updated.</li>
-    </ul>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="index.html">Index</a><span class="sep">/</span><a href="index.html#work">Work</a><span class="sep">/</span><span aria-current="page">02 Chess Manager</span>
+    </nav>
 
-    <h2>Support &amp; Contact</h2>
-    <p>If you have any questions or concerns regarding this privacy policy,
-    please contact me at: <a href="mailto:orfeokaplow.business@gmail.com">orfeokaplow.business@gmail.com</a></p>
+    <section class="cs-hero">
+      <div class="cs-intro">
+        <span class="icon"><img src="images/icons/chess-manager.jpg" alt="" width="256" height="256"></span>
+        <p class="label" style="margin-bottom:14px">Project 02 · App</p>
+        <h1>Chess Manager</h1>
+        <p class="blurb">Tournament software for chess clubs and organisers: pairings, results and standings on iPhone, iPad and Mac.</p>
+        <div class="btns">
+            <a class="btn solid" href="https://apps.apple.com/de/app/chessmanager-easy-tournaments/id6786874099?l=en-GB" target="_blank" rel="noopener">App Store <span class="ext" aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="kv">
+            <div><dt class="label">Platform</dt><dd>iOS, iPadOS, macOS</dd></div>
+            <div><dt class="label">Stack</dt><dd>Swift, SwiftUI</dd></div>
+            <div><dt class="label">Released</dt><dd>August 2026</dd></div>
+            <div><dt class="label">Role</dt><dd>Solo: design and development</dd></div>
+            <div><dt class="label">Data</dt><dd>Synced via iCloud, no account</dd></div>
+        </dl>
+      </div>
+      <figure class="cs-shot">
+        <div class="phone"><img src="images/screens/chessmanager.jpg" alt="Screenshot of Chess Manager on iPhone" width="600" height="1300"></div>
+        <figcaption class="label">iPhone screenshot</figcaption>
+      </figure>
+    </section>
+
+    <div class="cs-body">
+      <section class="cs-sec" aria-labelledby="ov">
+        <h2 class="label" id="ov">Overview</h2>
+        <div class="content">
+          <p>Chess Manager takes a tournament from registration to final standings. Organisers add players, choose a format and the app generates the pairings for every round. Results go in with a tap, and standings and the cross-table stay up to date the whole time.</p>
+          <p>The same SwiftUI code base runs on iPhone, iPad and Mac, and iCloud keeps a tournament in sync between them: start it on the phone at the board, check the standings later on the Mac.</p>
+        </div>
+      </section>
+      <section class="cs-sec" aria-labelledby="ft">
+        <h2 class="label" id="ft">Features</h2>
+        <div class="content">
+          <ul class="feat">
+            <li><b>Five formats</b>Swiss, Double Swiss, Round Robin, Double Round Robin and Knockout</li>
+            <li><b>FIDE player search</b>Look up players in the FIDE database or create your own profiles</li>
+            <li><b>Pairings and results</b>Pairings for every round, results logged in one tap</li>
+            <li><b>Standings and cross-table</b>Export or print them straight from the app</li>
+            <li><b>Player library</b>Manage players across tournaments and mark favourites</li>
+            <li><b>iCloud sync</b>Private sync across iPhone, iPad and Mac</li>
+          </ul>
+        </div>
+      </section>
+      <section class="cs-sec" id="privacy" aria-labelledby="pp">
+        <h2 class="label" id="pp">Privacy policy</h2>
+        <div class="content">
+          <div class="doc">
+            <p class="eff">Effective date: February 21, 2026</p>
+            <p>Chess Manager is designed to store your chess data locally on your device.</p>
+            <ul>
+            <li>We do not gather your information.</li>
+            <li>We do not sell your personal data.</li>
+            <li>We do not require account registration.</li>
+            <li>If internet features are added in the future, this policy will be updated.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="cs-sec" id="support" aria-labelledby="sp">
+        <h2 class="label" id="sp">Support &amp; contact</h2>
+        <div class="content">
+          <div class="doc">
+            <p>If you have any questions or concerns regarding this privacy policy,
+            please contact me at: <a class="link" href="mailto:orfeokaplow.business@gmail.com">orfeokaplow.business@gmail.com</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="next" aria-label="More projects">
+      <a href="armadillo.html"><span class="label">← Previous · 05</span><strong>Armadillo</strong></a>
+      <a href="chessjournal.html"><span class="label">Next · 03 →</span><strong>Chess Journal</strong></a>
+    </nav>
   </div>
 </main>
-<footer class="site-footer">
-  <div class="wrap" style="max-width:720px">
-    <span>© <a href="index.html">Orfeo Kaplow</a></span>
-    <a href="index.html#projects">All projects</a>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Orfeo Kaplow</span>
+    <span>Berlin, DE</span>
+    <a href="impressum.html">Impressum</a>
+    <a class="grow" href="index.html#work">All projects →</a>
   </div>
 </footer>
 </body>

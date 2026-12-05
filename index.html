@@ -3,192 +3,323 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
-<title>Orfeo Kaplow — Software Developer</title>
-<meta name="description" content="Orfeo Kaplow: computer science student at TU Berlin and app developer. Mobile apps, Unity games and TUChess, a free chess club at TU Berlin.">
-<meta property="og:title" content="Orfeo Kaplow — Software Developer">
+<title>Orfeo Kaplow · Software Developer, Berlin</title>
+<meta name="description" content="Portfolio of Orfeo Kaplow, computer science student at TU Berlin and app developer: five apps on the App Store, Unity games, and TUChess, a free chess club with its own website and app.">
+<meta name="author" content="Orfeo Kaplow">
+<meta property="og:title" content="Orfeo Kaplow · Software Developer, Berlin">
 <meta property="og:description" content="Apps, games and other projects by Orfeo Kaplow, computer science student at TU Berlin.">
 <meta property="og:type" content="website">
-<link rel="icon" href="images/chess-manager-icon.png">
+<meta property="og:url" content="https://cappylot.github.io/orfeokaplow/">
+<meta property="og:image" content="https://cappylot.github.io/orfeokaplow/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://cappylot.github.io/orfeokaplow/">
+<meta name="theme-color" content="#f2f1ec">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icons/tuchess.jpg">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=5">
+<script src="js/site.js?v=5" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Orfeo Kaplow","jobTitle":"Software Developer","alumniOf":"Technische Universität Berlin","address":{"@type":"PostalAddress","addressLocality":"Berlin","addressCountry":"DE"},"sameAs":["https://github.com/cappylot","https://www.linkedin.com/in/orfeo-kaplow-472866378/","https://orfeo-kaplow.itch.io"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="site-header" id="top">
+<header class="bar" id="top">
   <div class="wrap">
-    <a class="brand" href="#top">Orfeo Kaplow</a>
-    <nav class="site-nav" aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+    <a class="brand" href="#top" aria-label="Orfeo Kaplow, back to top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="currentColor"/><circle cx="10.5" cy="16" r="5" fill="none" stroke="var(--bg)" stroke-width="2.6"/><path d="M19 9.5v13M19.6 16.4 25.6 9.5M21.6 14.2l4.3 8.3" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="butt"/><rect x="26" y="26" width="3" height="3" fill="var(--accent)"/></svg>
+      <span><b>Orfeo Kaplow</b> <span class="path">/ portfolio</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work"><span>01</span>Work</a>
+      <a href="#cv"><span>02</span>CV</a>
+      <a href="#contact"><span>03</span>Contact</a>
     </nav>
+    <span class="clock" data-clock aria-hidden="true"></span>
+    <button class="theme" type="button" data-theme-toggle aria-label="Toggle colour theme">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5Z" fill="currentColor"/></svg>
+    </button>
   </div>
 </header>
 
-<main>
-  <!-- ======================= intro ======================= -->
-  <section class="hero">
+<main id="main">
+
+  <!-- ============================ intro ============================ -->
+  <section class="hero" aria-labelledby="name">
     <div class="wrap">
-      <p class="eyebrow">Software developer · Berlin</p>
-      <h1>Orfeo Kaplow</h1>
-      <p class="lead">I study computer science at TU Berlin and work as a student developer at IDENCOM,
-        building cross-platform apps and websites. On my own I publish mobile apps, make games in Unity,
-        and run a free chess club on campus.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:orfeokaplow.business@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-          Get in touch</a>
-        <a class="btn" href="https://github.com/cappylot" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          GitHub</a>
-        <a class="btn" href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.8" r=".9" fill="currentColor" stroke="none"/></svg>
-          Games on itch.io</a>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <p class="kicker label">Software developer · Berlin</p>
+          <h1 id="name">Orfeo<br>Kaplow<span class="dot" aria-hidden="true"></span></h1>
+          <p class="lead">I study computer science at TU Berlin and work as a student developer at IDENCOM,
+            building cross-platform apps and websites. In my own time I have shipped five apps to the
+            App Store, made games at game jams and founded TUChess, a free chess club on campus with its own website and app.</p>
+          <div class="btns">
+            <a class="btn solid" href="mailto:orfeokaplow.business@gmail.com">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="m1.5 3.5 6.5 5 6.5-5"/></svg>
+              Email me</a>
+            <a class="btn" href="https://www.linkedin.com/in/orfeo-kaplow-472866378/" target="_blank" rel="noopener">LinkedIn <span class="ext" aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://github.com/cappylot" target="_blank" rel="noopener">GitHub <span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <!-- Portrait: save a photo as images/portrait.jpg (4:5, at least 800×1000 px),
+               then remove the comment markers around the figure below.
+          <figure class="portrait">
+            <img src="images/portrait.jpg" alt="Portrait of Orfeo Kaplow" width="800" height="1000">
+          </figure>
+          -->
+        </div>
       </div>
 
-      <dl class="facts">
-        <div><dt>Currently</dt><dd>Working student, App &amp; Web Development at IDENCOM</dd></div>
-        <div><dt>Studying</dt><dd>Computer Science, TU Berlin</dd></div>
-        <div><dt>Languages</dt><dd>German &amp; English, both native</dd></div>
+      <dl class="spec">
+        <div><dt class="label">Status</dt><dd><span class="status">Open to internships &amp; student jobs</span></dd></div>
+        <div><dt class="label">Currently</dt><dd>Working student, App &amp; Web Development at IDENCOM</dd></div>
+        <div><dt class="label">Studying</dt><dd>Computer Science, TU Berlin, since 2023</dd></div>
+        <div><dt class="label">Shipped</dt><dd>5 apps on the App Store, 3 games on itch.io</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- ======================= projects ======================= -->
-  <section class="section" id="projects">
+  <!-- ============================ work ============================ -->
+  <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Projects</h2>
-        <p>Things I have built and shipped outside of work: a club and its website, apps on the App Store
-          and Google Play, and games made at game jams.</p>
-      </div>
+      <header class="sec-head">
+        <span class="idx label">01 / Work</span>
+        <h2 id="work-h">Selected work</h2>
+        <p>Projects I designed, built and shipped outside of my job: a club with its own platform,
+          apps on the App Store and games made at game jams.</p>
+      </header>
 
-      <h3 class="sub">Community</h3>
-      <a class="card feature" href="https://tuchess.de" target="_blank" rel="noopener">
-        <div class="media"><img src="images/projects/tuchess.jpg" alt="Chess players at a TUChess meet-up in the TU Berlin cafeteria" loading="lazy" width="1024" height="768"></div>
-        <div class="body">
-          <h3><img src="images/projects/tuchess-logo.png" alt="" width="36" height="36">TUChess</h3>
-          <p>I founded and run TUChess, a free and open chess club at TU Berlin for students, staff and
-            anyone else who wants to play. I organise the meet-ups and tournaments and built the club's website and app.</p>
-          <ul class="points">
-            <li>Website with event listings, member sign-up and a club leaderboard</li>
-            <li>Companion app for iOS and Android, with tickets and live tournaments</li>
-            <li>One Supabase back end shared by the website and the app</li>
-          </ul>
-          <ul class="tags"><li>Founder &amp; organiser</li><li>Web</li><li>Flutter</li><li>Supabase</li></ul>
-          <span class="more">tuchess.de</span>
+      <!-- featured: TUChess -->
+      <div class="sub-head"><h3>Community platform</h3><span class="label">01</span></div>
+      <article class="feature" aria-labelledby="tuchess-h">
+        <div class="f-meta">
+          <div class="f-title">
+            <span class="icon" style="--s:56px"><img src="images/icons/tuchess.jpg" alt="" width="256" height="256"></span>
+            <h4 id="tuchess-h">TUChess</h4>
+          </div>
+          <dl class="kv">
+            <div><dt class="label">Role</dt><dd>Founder, organiser and developer</dd></div>
+            <div><dt class="label">Scope</dt><dd>Chess club, website, mobile app</dd></div>
+            <div><dt class="label">Stack</dt><dd>Flutter, Dart, Supabase</dd></div>
+            <div><dt class="label">Platforms</dt><dd>Web, iOS, Android (coming soon)</dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn solid" href="https://tuchess.de" target="_blank" rel="noopener">tuchess.de <span class="ext" aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://apps.apple.com/de/app/tu-chess/id6834561495?l=en-GB" target="_blank" rel="noopener">App Store <span class="ext" aria-hidden="true">↗</span></a>
+          </div>
         </div>
-      </a>
+        <div class="f-body">
+          <figure class="f-media">
+            <img src="images/projects/tuchess.jpg" alt="Players at a TUChess meet-up in the TU Berlin cafeteria" loading="lazy" width="1024" height="768">
+            <figcaption>Meet-up, TU Berlin cafeteria</figcaption>
+          </figure>
+          <div class="f-text">
+            <p>I founded TUChess as a free and open chess club at TU Berlin for students, staff and anyone else
+              who wants to play. I organise the meet-ups and tournaments, and I built the software the club runs on.</p>
+            <ul>
+              <li>Website with event listings, member sign-up and a club leaderboard</li>
+              <li>iOS and Android app with event tickets for Apple and Google Wallet</li>
+              <li>Live tournament mode with pairings, results and a built-in chess clock</li>
+              <li>One Supabase back end shared by the website and the app</li>
+            </ul>
+          </div>
+        </div>
+      </article>
 
-      <h3 class="sub">Apps</h3>
-      <div class="grid">
-        <a class="card app" href="https://tuchess.de" target="_blank" rel="noopener">
-          <div class="app-top"><img src="images/tuchess-icon.png" alt="" width="52" height="52">
-            <div><h3>TUChess</h3><span class="plat">iOS · Android</span></div></div>
-          <p>The club's companion app: sign up for events, carry your ticket in Apple or Google Wallet,
-            and follow live pairings and results during a tournament, with a built-in chess clock.</p>
-          <ul class="tags"><li>Flutter</li><li>Dart</li><li>Supabase</li></ul>
-          <span class="more">tuchess.de</span>
+      <!-- apps -->
+      <div class="sub-head"><h3>Apps</h3><span class="label">02–05 · App Store</span></div>
+      <div class="index">
+        <div class="index-head label" aria-hidden="true">
+          <span>No.</span><span>Project</span><span>Platform</span><span>Stack</span><span style="text-align:right">Year</span><span></span>
+        </div>
+        <a class="row" href="chessmanager.html" data-peek="images/screens/chessmanager.jpg">
+          <span class="n mono">02</span>
+          <span class="icon"><img src="images/icons/chess-manager.jpg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="t"><strong>Chess Manager</strong><em>Runs Swiss, round-robin and knockout tournaments, from pairings to the final cross-table.</em></span>
+          <span class="c mono">iOS · iPadOS · macOS</span>
+          <span class="c mono">Swift, SwiftUI</span>
+          <span class="y mono">2026</span>
+          <span class="m mono"><span>iOS · iPadOS · macOS</span><span>Swift</span><span>2026</span></span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="card app" href="chessmanager.html">
-          <div class="app-top"><img src="images/chess-manager-icon.png" alt="" width="52" height="52">
-            <div><h3>Chess Manager</h3><span class="plat">iOS · iPadOS · macOS</span></div></div>
-          <p>Run chess tournaments from pairing to final standings, and keep statistics for every player.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>Multiplatform</li></ul>
-          <span class="more">Details</span>
+        <a class="row" href="chessjournal.html" data-peek="images/screens/chessjournal.jpg">
+          <span class="n mono">03</span>
+          <span class="icon"><img src="images/icons/chess-journal.jpg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="t"><strong>Chess Journal</strong><em>Records over-the-board games move by move, with puzzles, statistics and a chess clock.</em></span>
+          <span class="c mono">iOS · Android</span>
+          <span class="c mono">Swift, Flutter</span>
+          <span class="y mono">2025</span>
+          <span class="m mono"><span>iOS · Android</span><span>Swift, Flutter</span><span>2025</span></span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="card app" href="chessjournal.html">
-          <div class="app-top"><img src="images/chess-journal-icon.png" alt="" width="52" height="52">
-            <div><h3>Chess Journal</h3><span class="plat">iOS</span></div></div>
-          <p>Log your over-the-board games, solve puzzles and use the built-in chess clock.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li></ul>
-          <span class="more">Details</span>
+        <a class="row" href="repsplus.html" data-peek="images/screens/repsplus.jpg">
+          <span class="n mono">04</span>
+          <span class="icon"><img src="images/icons/repsplus.jpg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="t"><strong>Reps+</strong><em>Strength-training log with a muscle heat map, guided routines and Live Activities.</em></span>
+          <span class="c mono">iOS</span>
+          <span class="c mono">Swift, SwiftUI</span>
+          <span class="y mono">2026</span>
+          <span class="m mono"><span>iOS</span><span>Swift</span><span>2026</span></span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="card app" href="repsplus.html">
-          <div class="app-top"><img src="images/repsplus-icon.png" alt="" width="52" height="52">
-            <div><h3>Reps+</h3><span class="plat">iOS</span></div></div>
-          <p>Track workouts, plan routines and see which muscles you trained on a heat map.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li></ul>
-          <span class="more">Details</span>
-        </a>
-        <a class="card app" href="armadillo.html">
-          <div class="app-top"><img src="images/doom-icon.png" alt="" width="52" height="52">
-            <div><h3>Armadillo</h3><span class="plat">iOS</span></div></div>
-          <p>Block distracting apps and websites. Free, private, and everything stays on your device.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li></ul>
-          <span class="more">Details</span>
+        <a class="row" href="armadillo.html" data-peek="images/screens/armadillo.jpg">
+          <span class="n mono">05</span>
+          <span class="icon"><img src="images/icons/armadillo.jpg" alt="" width="256" height="256" loading="lazy"></span>
+          <span class="t"><strong>Armadillo</strong><em>Blocks distracting apps and websites until you scan a physical NFC card.</em></span>
+          <span class="c mono">iOS</span>
+          <span class="c mono">Swift, SwiftUI</span>
+          <span class="y mono">2026</span>
+          <span class="m mono"><span>iOS</span><span>Swift</span><span>2026</span></span>
+          <span class="go" aria-hidden="true">→</span>
         </a>
       </div>
 
-      <h3 class="sub">Games</h3>
-      <div class="grid">
-        <a class="card game" href="https://orfeo-kaplow.itch.io/devils-children-have-the-devils-luck" target="_blank" rel="noopener">
-          <div class="cover"><img src="https://img.itch.zone/aW1nLzMyMTQwMjM5LnBuZw==/315x250%23c/fMr655.png" alt="Cover of Devil's Children Have the Devil's Luck" loading="lazy" width="315" height="250"></div>
-          <div class="body">
-            <h3>Devil's Children Have the Devil's Luck</h3>
-            <span class="meta">Unity Game Jam 2026 · Browser, macOS</span>
-            <p>A 3D casino simulation: as the manager, work out which guests are on a lucky streak and
-              throw them out before they cost you money.</p>
-            <ul class="tags"><li>Unity</li><li>C#</li><li>Team project</li></ul>
-            <span class="more">Play on itch.io</span>
+      <!-- games -->
+      <div class="sub-head"><h3>Games</h3><span class="label">06–08 · itch.io</span></div>
+      <div class="games">
+        <a class="game" href="https://orfeo-kaplow.itch.io/devils-children-have-the-devils-luck" target="_blank" rel="noopener">
+          <div class="cover">
+            <img src="https://img.itch.zone/aW1nLzMyMTQwMjM5LnBuZw==/315x250%23c/fMr655.png" alt="Cover of Devil's Children Have the Devil's Luck" loading="lazy" width="315" height="250">
+            <span class="tag">06</span>
           </div>
+          <div class="g-meta label"><span>Unity Game Jam</span><span>2026</span></div>
+          <h4>Devil's Children Have the Devil's Luck</h4>
+          <p>A 3D casino management game: spot the guests on a lucky streak and throw them out before they cost you money.</p>
+          <span class="stack mono">Unity · C# · Team of two · Browser, macOS</span>
         </a>
-        <a class="card game" href="https://orfeo-kaplow.itch.io/galactic-salvage-loop" target="_blank" rel="noopener">
-          <div class="cover"><img src="https://img.itch.zone/aW1nLzIyNTM2NTc3LnBuZw==/315x250%23c/ui6DdB.png" alt="Cover of Galactic Salvage Loop" loading="lazy" width="315" height="250"></div>
-          <div class="body">
-            <h3>Galactic Salvage Loop</h3>
-            <span class="meta">GMTK Game Jam 2025 · Windows</span>
-            <p>An endless crafting game in a space junkyard: break junk into materials, craft two tiers
-              of items and fill delivery orders for a high score.</p>
-            <ul class="tags"><li>Unity</li><li>C#</li><li>Game jam</li></ul>
-            <span class="more">Play on itch.io</span>
+        <a class="game" href="https://orfeo-kaplow.itch.io/galactic-salvage-loop" target="_blank" rel="noopener">
+          <div class="cover">
+            <img src="https://img.itch.zone/aW1nLzIyNTM2NTc3LnBuZw==/315x250%23c/ui6DdB.png" alt="Cover of Galactic Salvage Loop" loading="lazy" width="315" height="250">
+            <span class="tag">07</span>
           </div>
+          <div class="g-meta label"><span>GMTK Game Jam</span><span>2025</span></div>
+          <h4>Galactic Salvage Loop</h4>
+          <p>An endless crafting game in a space junkyard: break junk into materials, craft two tiers of items and fill orders for a high score.</p>
+          <span class="stack mono">Unity · C# · Windows</span>
         </a>
-        <a class="card game" href="https://orfeo-kaplow.itch.io/whormhole" target="_blank" rel="noopener">
-          <div class="cover"><img src="https://img.itch.zone/aW1nLzExNjU0MzExLnBuZw==/315x250%23c/qZuaqY.png" alt="Cover of Whormhole" loading="lazy" width="315" height="250"></div>
-          <div class="body">
-            <h3>Whormhole</h3>
-            <span class="meta">Platformer · Browser, Windows, macOS, Linux</span>
-            <p>A 2D platformer where you drag planets into the level to build your own path through space.</p>
-            <ul class="tags"><li>Unity</li><li>C#</li></ul>
-            <span class="more">Play on itch.io</span>
+        <a class="game" href="https://orfeo-kaplow.itch.io/whormhole" target="_blank" rel="noopener">
+          <div class="cover">
+            <img src="https://img.itch.zone/aW1nLzExNjU0MzExLnBuZw==/315x250%23c/qZuaqY.png" alt="Cover of Whormhole" loading="lazy" width="315" height="250">
+            <span class="tag">08</span>
           </div>
+          <div class="g-meta label"><span>Physics platformer</span><span>2023</span></div>
+          <h4>Whormhole</h4>
+          <p>A 2D platformer where you drag planets into the level to build your own path through space.</p>
+          <span class="stack mono">Unity · C# · Browser, Windows, macOS, Linux</span>
         </a>
       </div>
-      <p class="note">My games are published under the name Null Reference Exception on
-        <a href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">itch.io</a>.</p>
+      <p class="note">Games are published under the studio name <em>Null Reference Exception</em> on
+        <a class="link" href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">itch.io</a>.</p>
     </div>
   </section>
 
-  <!-- ======================= contact ======================= -->
-  <section class="contact" id="contact">
+  <!-- ============================ CV ============================ -->
+  <section class="section" id="cv" aria-labelledby="cv-h">
     <div class="wrap">
-      <h2>Get in touch</h2>
-      <p class="lead">I'm happy to hear about student jobs, internships and interesting projects.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:orfeokaplow.business@gmail.com">orfeokaplow.business@gmail.com</a>
-        <a class="btn" href="https://github.com/cappylot" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener">itch.io</a>
+      <header class="sec-head">
+        <span class="idx label">02 / CV</span>
+        <h2 id="cv-h">Experience</h2>
+        <p>Studying computer science at TU Berlin while working as a developer. A full CV is available on request.</p>
+      </header>
+
+      <div class="sub-head"><h3>Work</h3></div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2024-11">Nov 2024 – now</time>
+          <div class="what"><h4>Working Student, App &amp; Web Development</h4><p class="org">IDENCOM Germany, Berlin</p></div>
+          <ul>
+            <li>Develop, maintain and publish cross-platform apps for managing door access control systems</li>
+            <li>Redesigned and rebuilt the company website</li>
+          </ul>
+        </li>
+        <li class="minor">
+          <time datetime="2024-12">Dec 2024 – Jul 2025</time>
+          <div class="what"><h4>Working Student, E-Learning</h4><p class="org">tts, Berlin</p></div>
+          <ul><li>Created and improved e-learning courses for Microsoft 365 applications</li></ul>
+        </li>
+        <li class="minor">
+          <time datetime="2023-09">Sep 2023 – Nov 2024</time>
+          <div class="what"><h4>Working Student</h4><p class="org">Grant Thornton, Berlin</p></div>
+          <ul><li>Data management in DATEV and spreadsheet work in Excel</li></ul>
+        </li>
+        <li>
+          <time datetime="2020-06">Jun 2020</time>
+          <div class="what"><h4>Internship, Game Development</h4><p class="org">GameDuell, Berlin</p></div>
+          <ul>
+            <li>Planned and programmed a small video game in two weeks with Unity and C#</li>
+            <li>Insight into team leadership and development meetings</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="sub-head"><h3>Education</h3></div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2023">2023 – now</time>
+          <div class="what"><h4>Computer Science</h4><p class="org">Technische Universität Berlin</p></div>
+        </li>
+        <li>
+          <time datetime="2023">2017 – 2023</time>
+          <div class="what"><h4>Abitur</h4><p class="org">Sophie-Charlotte-Gymnasium, Berlin</p></div>
+        </li>
+      </ol>
+
+      <div class="sub-head"><h3>Skills</h3></div>
+      <dl class="skills">
+        <div><dt class="label">Programming</dt><dd><ul class="chips"><li>Swift</li><li>Dart</li><li>C#</li><li>Python</li><li>Java</li><li>C</li></ul></dd></div>
+        <div><dt class="label">Frameworks</dt><dd><ul class="chips"><li>SwiftUI</li><li>Flutter</li><li>Unity</li><li>Supabase</li><li>HTML &amp; CSS</li></ul></dd></div>
+        <div><dt class="label">Apple platforms</dt><dd><ul class="chips"><li>WidgetKit</li><li>ActivityKit</li><li>Core NFC</li><li>Screen Time API</li><li>iCloud sync</li></ul></dd></div>
+        <div><dt class="label">Tools</dt><dd><ul class="chips"><li>Git</li><li>Xcode</li><li>VS Code</li><li>Claude Code</li><li>Codex</li><li>LaTeX</li></ul></dd></div>
+        <div><dt class="label">Office &amp; design</dt><dd><ul class="chips"><li>Excel</li><li>PowerPoint</li><li>Word</li><li>DATEV</li><li>Photoshop</li></ul></dd></div>
+        <div><dt class="label">Languages</dt><dd><ul class="chips"><li>German, native</li><li>English, native</li></ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================ contact ============================ -->
+  <section class="section" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="idx label">03 / Contact</span>
+        <h2 id="contact-h">Get in touch</h2>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-main">
+          <p>I'm happy to hear about student jobs, internships and interesting projects in app and software development.
+            Email is the quickest way to reach me.</p>
+          <div class="mail">
+            <a href="mailto:orfeokaplow.business@gmail.com">orfeokaplow.business@gmail.com</a>
+            <button class="copy" type="button" data-copy="orfeokaplow.business@gmail.com">Copy</button>
+          </div>
+        </div>
+        <nav class="links" aria-label="Profiles">
+          <a href="https://www.linkedin.com/in/orfeo-kaplow-472866378/" target="_blank" rel="noopener"><span class="label">LinkedIn</span><span>orfeo-kaplow</span><span class="go" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/cappylot" target="_blank" rel="noopener"><span class="label">GitHub</span><span>cappylot</span><span class="go" aria-hidden="true">↗</span></a>
+          <a href="https://apps.apple.com/de/developer/orfeo-isaiah-kaplow/id1779161654?l=en-GB" target="_blank" rel="noopener"><span class="label">App Store</span><span>All apps</span><span class="go" aria-hidden="true">↗</span></a>
+          <a href="https://orfeo-kaplow.itch.io" target="_blank" rel="noopener"><span class="label">itch.io</span><span>Null Reference Exception</span><span class="go" aria-hidden="true">↗</span></a>
+        </nav>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
+<footer class="foot">
   <div class="wrap">
-    <span>© <span id="year">2026</span> Orfeo Kaplow</span>
-    <a href="#top">Back to top ↑</a>
+    <span>© <span data-year>2026</span> Orfeo Kaplow</span>
+    <span>Berlin, DE</span>
+    <a href="impressum.html">Impressum</a>
+    <a class="grow" href="#top">Back to top ↑</a>
   </div>
 </footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
-</script>
 </body>
 </html>
